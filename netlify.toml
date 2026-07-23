@@ -1,0 +1,27 @@
+# Netlify — set "Base directory" = web/capture di UI, lalu config ini dipakai.
+[build]
+  command = "npm run build:deploy"
+  publish = "dist"
+
+# SPA fallback: semua route → index.html (aman juga untuk HashRouter).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# MediaPipe butuh .wasm di-serve sebagai application/wasm.
+[[headers]]
+  for = "/wasm/*.wasm"
+  [headers.values]
+    Content-Type = "application/wasm"
+
+# Aset besar (wasm/model) — cache panjang, immutable (nama file terkunci versi).
+[[headers]]
+  for = "/wasm/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/models/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

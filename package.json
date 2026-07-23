@@ -1,0 +1,32 @@
+{
+  "name": "manuvox-web-capture",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Web capture BISINDO gesture dataset untuk ManuVox — kontributor anonim, output kompatibel pipeline APK",
+  "scripts": {
+    "dev": "vite",
+    "dev:https": "HTTPS=1 vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepare:assets": "mkdir -p public/wasm && cp node_modules/@mediapipe/tasks-vision/wasm/* public/wasm/",
+    "build:deploy": "npm run prepare:assets && npm run build"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^0.10.14",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-basic-ssl": "^1.2.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.6",
+    "vitest": "^2.1.1"
+  }
+}
